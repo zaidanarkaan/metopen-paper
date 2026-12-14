@@ -37,8 +37,8 @@ Jika dosen bertanya mengapa rancangan disederhanakan dari versi awal, alasannya 
 
 1. **Target dipangkas dari 2 menjadi 1:** Fokus hanya pada **komposisi pasukan** (tidak lagi memprediksi arah/sektor serangan), karena label komposisi pasukan terlihat objektif pada bar pasukan di video serangan.
 2. **Pipeline dipangkas dari 2 tahap menjadi 1 tahap:** Cukup **1 tahap *visual retrieval*** menggunakan model *pre-trained* (CNN/DINOv2), tanpa tahap *object detection* bangunan sehingga tidak perlu membuat dataset *bounding box* terpisah.
-3. **Variabel bebas disederhanakan menjadi 2 (`X1–X2`) dan terikat menjadi 3 (`Y1–Y3`):** Tidak menggabungkan variasi resolusi, *cropping*, dan arsitektur detektor secara bersamaan.
-4. **Uji statistik dibuat sederhana dan baku:** Menggunakan **uji McNemar ($\alpha = 0,05$)** untuk membandingkan prediksi metode terbaik vs baseline pada *test set* yang sama (RQ1), **3 pengulangan acak (*seed* tetap)** untuk sensitivitas ukuran database (RQ2), dan **median *latency* (ms/gambar)** untuk efisiensi (RQ3).
+3. **Variabel bebas disederhanakan menjadi 2 (`X1–X2`) dan terikat menjadi 3 (`Y1–Y3`):** Tidak memvariasikan resolusi, skema *cropping*, dan arsitektur detektor sebagai variabel bebas (pemotongan/penutupan area HUD diterapkan seragam sebagai kontrol praproses tetap `C4` untuk mencegah kebocoran ikon bar pasukan).
+4. **Uji statistik dibuat sederhana dan baku:** Menggunakan **uji McNemar ($\alpha = 0,05$)** untuk membandingkan prediksi metode terbaik hasil validasi vs baseline pada *test set* yang sama (RQ1; dengan koreksi Holm-Bonferroni bila ada perbandingan sekunder antar-model), **3 pengulangan acak (*seed* tetap)** untuk sensitivitas ukuran database (RQ2), dan **median *latency* (ms/gambar)** untuk efisiensi (RQ3).
 
 ---
 
@@ -47,4 +47,4 @@ Jika dosen bertanya mengapa rancangan disederhanakan dari versi awal, alasannya 
 - **Bukti Empiris Modul 2:** Data **43.940 serangan** dari Supercell Developer API (6.545 serangan TH setara; TH13 30,4%, $n = 726$) tetap utuh.
 - **Ruang Lingkup Terfokus:** **Town Hall 13 (TH13)** dengan jalur cadangan **TH12** (30,8%; $n = 601$) bila sampel video pada tahap *pilot* tidak mencukupi.
 - **Korpus Literatur Modul 4:** **11 artikel primer terverifikasi** (**8 artikel atau 72,7% terbit 2022–2026**), memenuhi syarat minimal $\ge 10$ artikel dan $\ge 70\%$ mutakhir.
-- **Kontrol Anti-*Leakage*:** Skema *group split* per base dan per kreator video tetap dipertahankan sebagai kekuatan utama validitas eksperimen.
+- **Kontrol Anti-*Leakage*:** Skema *group split* per base dan per kreator video serta *HUD cropping/masking* seragam (menghilangkan bar pasukan bawah dan identitas pemain) tetap dipertahankan sebagai kekuatan utama validitas eksperimen.

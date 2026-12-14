@@ -34,7 +34,7 @@ Politeknik Negeri Bandung
 | Top-1 / Top-3 Accuracy | Persentase sampel uji yang kelas pasukan benarnya muncul pada rekomendasi peringkat pertama / tiga teratas. |
 | Macro-F1 | Rata-rata F1-score dari seluruh kelas komposisi pasukan dengan bobot setara antar kelas. |
 | Uji McNemar ($\alpha = 0,05$) | Uji statistik non-parametrik untuk memastikan selisih ketepatan prediksi dua metode pada data uji yang sama bermakna secara statistik. |
-| *Data leakage* | Kebocoran data akibat layout base atau sumber kreator yang sama muncul di database referensi dan data uji sekaligus. |
+| *Data leakage* | Kebocoran data akibat layout base atau sumber kreator yang sama muncul di database referensi dan data uji sekaligus, atau akibat elemen HUD (bar pasukan) ikut terbaca pada screenshot. |
 
 ---
 
@@ -76,7 +76,7 @@ Seluruh konstruk dan variabel diturunkan langsung dari **RQ1–RQ3 pada Modul 3*
 | **C1** | Ruang Lingkup Data | Dibatasi pada **Town Hall 13** (TH12 dipakai hanya bila jalur cadangan aktif) dengan syarat serangan berhasil **3 bintang**. | Filter metadata & protokol pengumpulan |
 | **C2** | Standar Pelabelan | 1 screenshot base per serangan sebelum pasukan pertama diturunkan; kelas *meta* minimal 5 kategori dengan kesepakatan antar pelabel minimal 80% pada sampel uji coba. | Panduan & log pelabelan |
 | **C3** | Pembagian Data Anti-*Leakage* | Rasio partisi **70% Latih (Referensi) / 15% Validasi / 15% Uji** memakai ***group split*** per layout base dan per kreator video; *test set* dikunci dan tidak dipakai untuk *tuning*. | Skrip & berkas daftar partisi terkunci |
-| **C4** | Praproses & Aturan *Retrieval* | Praproses gambar sesuai standar resmi masing-masing *backbone*; metrik jarak (*cosine similarity*), nilai `k`, dan aturan *voting* ditentukan pada *validation set* lalu dikunci. | Konfigurasi validasi & skrip *retrieval* |
+| **C4** | Praproses & Aturan *Retrieval* | Pemotongan/penutupan area HUD (*cropping/masking* bar pasukan bawah & identitas pemain) secara seragam sebagai kontrol tetap; praproses gambar sesuai standar resmi masing-masing *backbone*; metrik jarak (*cosine similarity*), nilai `k`, dan aturan *voting* ditentukan pada *validation set* lalu dikunci. | Konfigurasi validasi & skrip *retrieval* |
 | **C5** | Reproducibility Lingkungan Uji | *Random seed* tetap (3 pengulangan pada RQ2), spesifikasi hardware/software dicatat lengkap, dan benchmark *latency* dijalankan pada kondisi perangkat yang seragam. | `requirements.txt` & log spesifikasi sistem |
 
 ---
@@ -87,7 +87,7 @@ Dihitung langsung dari variabel terikat (`Y1–Y3`) sesuai rancangan Modul 3:
 
 | Fokus RQ | Perbandingan / Analisis yang Dihasilkan |
 |---|---|
-| **RQ1** | Tabel perbandingan Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 antara baseline kelas mayoritas vs 3 model *retrieval*; selisih dalam poin persentase (target $\ge 10$ poin) dan nilai $p$ dari **uji McNemar ($\alpha = 0,05$)**. |
+| **RQ1** | Tabel perbandingan Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 antara baseline kelas mayoritas vs 3 model *retrieval*; selisih dalam poin persentase (target $\ge 10$ poin) dan nilai $p$ dari **uji McNemar ($\alpha = 0,05$)** antara metode terbaik hasil validasi vs baseline (serta koreksi Holm-Bonferroni untuk perbandingan sekunder). |
 | **RQ2** | Kurva garis sensitivitas Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 (rata-rata $\pm$ simpangan baku dari 3 *random seed*) terhadap ukuran database 25%, 50%, 75%, dan 100%. |
 | **RQ3** | Grafik perbandingan *trade-off* antara performa (Top-1 Accuracy / Macro-F1) dan median *latency* (ms/gambar) untuk ResNet50, DINOv2 ViT-S, dan DINOv2 ViT-B. |
 
