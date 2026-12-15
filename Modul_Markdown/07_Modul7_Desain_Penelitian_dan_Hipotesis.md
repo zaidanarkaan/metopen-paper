@@ -68,10 +68,9 @@ Unit pengujian independen adalah setiap sampel tangkapan layar base unik pada *t
   Metode *visual retrieval* usulan terbaik menghasilkan peningkatan ketepatan prediksi (Top-1 Accuracy) yang signifikan secara statistik dibandingkan baseline kelas mayoritas pada *test set* base *Clash of Clans* TH13 ($\alpha = 0,05$; $p_{01} > p_{10}$), memenuhi target signifikansi praktis **$\ge 10$ poin persentase** serta diikuti peningkatan **Top-3 Accuracy** dan **Macro-F1**.
 
 **Aturan Uji, Ukuran Efek, & Keputusan Statistik:**
-1. **Varian Uji McNemar:** Menggunakan **uji McNemar eksak (*exact binomial McNemar*)** apabila jumlah kasus diskordan ($n_{01} + n_{10}$) kurang dari 25, atau **uji McNemar dengan koreksi kontinuitas** apabila $n_{01} + n_{10} \ge 25$, pada taraf signifikansi dua sisi $\alpha = 0,05$.
-2. **Kriteria Penolakan $H_0$ & Signifikansi Praktis:** $H_0$ ditolak secara statistik apabila $p < 0,05$ dengan arah selisih positif ($n_{01} > n_{10}$, yaitu metode usulan benar saat baseline salah lebih banyak daripada sebaliknya). Keberhasilan praktis menuntut selisih Top-1 Accuracy $\Delta \ge 10$ poin persentase (disertai interval kepercayaan 95% dan peningkatan Macro-F1 serta Top-3 Accuracy).
-3. **Pengendalian Perbandingan Sekunder:** Perbandingan berpasangan tambahan di antara ketiga *backbone* (ResNet50 vs DINOv2 ViT-S vs DINOv2 ViT-B) maupun dua *backbone* non-juara terhadap baseline pada *test set* dicatat sebagai analisis sekunder dengan **koreksi Holm-Bonferroni** ($\alpha = 0,05$).
-4. **Pelaporan Hasil Nihil (*Null*):** Apabila hasil uji gagal menolak $H_0$ ($p \ge 0,05$), temuan dilaporkan apa adanya bersama nilai $p$ eksak, selisih poin persentase, dan ukuran sampel uji tanpa mengubah hipotesis pasca-eksperimen (anti-*HARKing*).
+1. **Kriteria Penolakan $H_0$ & Signifikansi Praktis:** Pengujian utama memakai **uji McNemar ($\alpha = 0,05$)** antara 1 metode terbaik hasil validasi vs baseline kelas mayoritas pada *test set*. $H_0$ ditolak secara statistik apabila $p < 0,05$ dengan arah selisih positif ($n_{01} > n_{10}$, yaitu metode usulan benar saat baseline salah lebih banyak daripada sebaliknya). Keberhasilan praktis menuntut selisih Top-1 Accuracy $\Delta \ge 10$ poin persentase serta diikuti peningkatan Macro-F1 dan Top-3 Accuracy.
+2. **Perbandingan Sekunder Antar-Model:** Performa ketiga *backbone* (ResNet50, DINOv2 ViT-S, dan DINOv2 ViT-B) pada *test set* dilaporkan berdampingan secara deskriptif (Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1) tanpa uji hipotesis berganda tambahan.
+3. **Pelaporan Hasil Nihil (*Null*):** Apabila hasil uji gagal menolak $H_0$ ($p \ge 0,05$), temuan dilaporkan apa adanya bersama nilai $p$, selisih poin persentase, dan ukuran sampel uji tanpa mengubah hipotesis pasca-eksperimen (anti-*HARKing*).
 
 ### B.2 Proposisi Eksperimental Pendukung (RQ2 & RQ3)
 
@@ -99,7 +98,7 @@ flowchart TD
     B3["Blok 3 (RQ3): Benchmark Efisiensi (X1)\nMedian Latency Inferensi per Gambar\n(Batch Size = 1, Pasca Warm-Up | C5)"]
 
     T["6. Evaluasi Tunggal pada Test Set Terkunci (15%)"]
-    E1["Uji Hipotesis RQ1:\nTop-1, Top-3, Macro-F1 + Uji McNemar (alpha = 0,05)\n(Target >= 10 pp; Holm-Bonferroni untuk Sekunder)"]
+    E1["Uji Hipotesis RQ1:\nTop-1, Top-3, Macro-F1 + Uji McNemar (alpha = 0,05)\n(Target >= 10 pp)"]
     E2["Analisis RQ2:\nKurva Sensitivitas\n(Rata-rata +/- SD, 3 Seed)"]
     E3["Analisis RQ3:\nGrafik Trade-off Performa\nvs Median Latency (ms/gambar)"]
     OUT["7. Pelaporan Hasil, Diskusi, & Paket Reproducibility\n(Kode, Daftar Partisi, Seed, requirements.txt)"]
@@ -136,7 +135,7 @@ Sebagai jembatan langsung menuju perancangan protokol sampling (Modul 08) dan ke
 |---|---|---|
 | **Kebocoran Target Visual (*Visual Target Leakage* — Bar Pasukan HUD)** | Model membaca ikon pasukan di bawah layar serangan alih-alih layout base, menghasilkan akurasi semu sangat tinggi. | Wajib melakukan *HUD cropping/masking* seragam (menghilangkan bar pasukan bawah & elemen UI pinggir) sebelum ekstraksi *embedding* (**C4**). |
 | **Kebocoran Data Antar Partisi (*Data Leakage* Base/Kreator)** | Base salinan identik atau gaya *editing* kreator sama muncul di referensi dan data uji sehingga skor *retrieval* bias ke atas. | Pengecekan duplikasi visual layout base serta *group split* ketat berdasarkan kelompok base dan kreator (**C3**). |
-| **Pengujian Berganda (*Multiple Testing* & *Data Snooping*)** | Menguji banyak nilai `k` dan model langsung pada *test set* memicu *overfitting* dan meningkatkan kesalahan Tipe I (*false positive*). | Seluruh pemilihan parameter (`k`, *voting*, model utama RQ1) dikunci pada *validation set*; *test set* dievaluasi satu kali; uji komparasi sekunder memakai koreksi Holm-Bonferroni. |
+| **Pengujian Berganda (*Multiple Testing* & *Data Snooping*)** | Menguji banyak nilai `k` dan model langsung pada *test set* memicu *overfitting* dan meningkatkan kesalahan Tipe I (*false positive*). | Seluruh pemilihan parameter (`k`, *voting*, model utama RQ1) dikunci pada *validation set*; *test set* dievaluasi satu kali; perbandingan antar-model lainnya dilaporkan secara deskriptif. |
 | **Faktor *Confounder* Non-Visual & Variasi Lingkungan** | Level *hero/equipment*, isi *Clan Castle*, variasi *scenery*, atau fluktuasi beban perangkat memengaruhi label 3 bintang dan *latency*. | Dicatat eksplisit sebagai keterbatasan domain & kriteria inklusi screenshot utuh; pengukuran *latency* dijalankan dengan *batch size* = 1 pasca *warm-up* pada perangkat yang sama (**C5**). |
 
 ---

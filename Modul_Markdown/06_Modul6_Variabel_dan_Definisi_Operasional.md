@@ -52,14 +52,14 @@ Seluruh konstruk dan variabel diturunkan langsung dari **RQ1–RQ3 pada Modul 3*
 
 ## C. Tabel Operasionalisasi Variabel
 
-> **Catatan:** Parameter final dataset (daftar kelas pasukan *meta* TH13 dan nilai tetangga terdekat `k` optimal) ditetapkan dan dikunci pada tahap validasi (Modul 08) sebelum evaluasi *test set*.
+> **Catatan:** Daftar kelas pasukan *meta* TH13 dikunci pada tahap pembangunan dataset (Modul 08), sedangkan nilai tetangga terdekat `k`, aturan *voting*, dan 1 model utama RQ1 dikunci pada *validation set* sebelum evaluasi *test set*.
 
 ### C.1 Variabel Bebas (*Independent Variables*)
 
 | ID | Nama Variabel | Definisi Konseptual | Indikator / Metrik | Skala / Satuan | Alat Ukur / Script |
 |---|---|---|---|---|---|
 | **X1** | Metode / *Backbone* Ekstraksi Fitur | Pendekatan rekomendasi serta jenis dan ukuran model *pre-trained* yang mengekstrak vektor fitur screenshot base | 4 level: (1) Baseline kelas mayoritas pada data latih; (2) *Retrieval* CNN *pre-trained* (ResNet50); (3) *Retrieval* ViT ringan (DINOv2 ViT-S); (4) *Retrieval* ViT lebih besar (DINOv2 ViT-B) | Nominal (4 kategori) | Skrip konfigurasi eksperimen |
-| **X2** | Ukuran Database Referensi | Proporsi sampel base referensi dari data latih yang diindeks pada proses pencarian kemiripan | 4 level proporsi: 25%, 50%, 75%, dan 100% dari total data latih pada metode terbaik RQ1 (diulang dengan 3 *random seed* tetap) | Rasio (%) | Skrip *subsampling* indeks referensi |
+| **X2** | Ukuran Database Referensi | Proporsi sampel base referensi dari data latih yang diindeks pada proses pencarian kemiripan | 4 level proporsi: 25%, 50%, 75%, dan 100% dari total data latih pada metode terbaik hasil validasi RQ1 (diulang dengan 3 *random seed* tetap) | Rasio (%) | Skrip *subsampling* indeks referensi |
 
 ### C.2 Variabel Terikat (*Dependent Variables*)
 
@@ -87,7 +87,7 @@ Dihitung langsung dari variabel terikat (`Y1–Y3`) sesuai rancangan Modul 3:
 
 | Fokus RQ | Perbandingan / Analisis yang Dihasilkan |
 |---|---|
-| **RQ1** | Tabel perbandingan Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 antara baseline kelas mayoritas vs 3 model *retrieval*; selisih dalam poin persentase (target $\ge 10$ poin) dan nilai $p$ dari **uji McNemar ($\alpha = 0,05$)** antara metode terbaik hasil validasi vs baseline (serta koreksi Holm-Bonferroni untuk perbandingan sekunder). |
+| **RQ1** | Tabel perbandingan Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 antara baseline kelas mayoritas vs 3 model *retrieval*; selisih dalam poin persentase (target $\ge 10$ poin) dan nilai $p$ dari **uji McNemar ($\alpha = 0,05$)** antara metode terbaik hasil validasi vs baseline (perbandingan antar-model lainnya dilaporkan secara deskriptif). |
 | **RQ2** | Kurva garis sensitivitas Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1 (rata-rata $\pm$ simpangan baku dari 3 *random seed*) terhadap ukuran database 25%, 50%, 75%, dan 100%. |
 | **RQ3** | Grafik perbandingan *trade-off* antara performa (Top-1 Accuracy / Macro-F1) dan median *latency* (ms/gambar) untuk ResNet50, DINOv2 ViT-S, dan DINOv2 ViT-B. |
 

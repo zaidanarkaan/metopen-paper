@@ -55,8 +55,8 @@ Sepengetahuan penulis, belum ada penelitian ilmiah yang memanfaatkan tangkapan l
 
 Penelitian ini memberikan **dua kontribusi utama** pada ruang lingkup **Town Hall 13 (TH13)**:
 
-1. **Kontribusi Dataset:** Dataset baru pasangan screenshot base *Clash of Clans* TH13 dan komposisi pasukan 3 bintang yang dikumpulkan dari video serangan publik dengan protokol pelabelan dan pembagian data anti-*leakage* (*group split* per base dan per kreator).
-2. **Kontribusi Evaluasi Empiris:** Evaluasi terkontrol sistem rekomendasi *visual retrieval* 1 tahap menggunakan *embedding pre-trained* (CNN dan DINOv2 ViT)—mencakup perbandingan terhadap baseline kelas mayoritas (uji McNemar), analisis sensitivitas ukuran database referensi, serta *trade-off* akurasi dan *latency* inferensi.
+1. **Kontribusi Dataset:** Dataset baru pasangan screenshot base *Clash of Clans* TH13 dan komposisi pasukan 3 bintang yang dikumpulkan dari video serangan publik dengan protokol pelabelan, pembersihan HUD (*cropping/masking* bar pasukan dan identitas pemain), serta pembagian data anti-*leakage* (*group split* per base dan per kreator).
+2. **Kontribusi Evaluasi Empiris:** Evaluasi terkontrol sistem rekomendasi *visual retrieval* 1 tahap menggunakan *embedding pre-trained* (ResNet50, DINOv2 ViT-S, dan DINOv2 ViT-B)—mencakup perbandingan terhadap baseline kelas mayoritas (uji McNemar pada metode terbaik hasil validasi), analisis sensitivitas ukuran database referensi, serta *trade-off* akurasi dan *latency* inferensi.
 
 ---
 

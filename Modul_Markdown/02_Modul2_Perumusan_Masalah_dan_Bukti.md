@@ -43,7 +43,7 @@ Kondisi tersebut menimbulkan kerugian berupa tingginya kegagalan serangan optima
 |---|---|---|
 | **Kesulitan Serangan TH Setara** | Tingkat 3 bintang pada TH10–TH14 hanya 30,5% ($n = 2.882$), dan TH13 sebesar 30,4% ($n = 726$) dari total 43.940 rekaman API Supercell. | Kegagalan tersebut sebagian dipengaruhi oleh pemilihan komposisi pasukan yang kurang selaras dengan karakteristik layout base lawan. |
 | **Keterbatasan Alat Bantu & Dataset** | API resmi hanya mencatat bintang dan persentase kehancuran; dataset Roboflow Universe (125 gambar) hanya melabeli objek bangunan tanpa label pasukan. | Video serangan publik (YouTube) menyediakan sampel screenshot base TH13 dan komposisi pasukan 3 bintang dalam jumlah yang memadai untuk dibangun menjadi dataset. |
-| **Kelayakan Pendekatan Visual** | Studi terdahulu menunjukkan *embedding* visual dan *retrieval* efektif mengenali kemiripan antarmuka/objek, sedangkan tugas rekomendasi strategi game lain unggul atas baseline sederhana [1], [2]. | Kemiripan fitur visual global (*embedding*) antar screenshot base berkorelasi dengan kesesuaian komposisi pasukan 3 bintang pada base serupa. |
+| **Kelayakan Pendekatan Visual** | Studi terdahulu pada game strategi/MOBA menunjukkan rekomendasi berbasis data pertandingan mampu mengungguli baseline sederhana, namun masih memakai input non-visual [1], [2]; kelayakan *visual embedding* dan *retrieval* ditelaah pada korpus literatur Modul 4. | Kemiripan fitur visual global (*embedding*) antar screenshot base berkorelasi dengan kesesuaian komposisi pasukan 3 bintang pada base serupa. |
 
 ## D. Bukti Empiris Pendukung (Data/Statistik/Sitasi Laporan)
 

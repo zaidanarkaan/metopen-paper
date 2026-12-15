@@ -39,8 +39,8 @@ Pertanyaan ini tidak memiliki jawaban siap pakai dan tidak cukup diselesaikan me
 1. **Belum tersedia dataset publik yang sesuai.** Belum ada dataset terbuka yang memasangkan screenshot layout base dengan komposisi pasukan yang berhasil meraih 3 bintang. Dataset harus dikumpulkan dan dilabeli sendiri dengan protokol yang konsisten.
 2. **Memerlukan evaluasi terkontrol terhadap baseline.** Sistem *visual retrieval* harus diuji secara objektif apakah benar-benar mengungguli tebakan paling umum (baseline kelas mayoritas) memakai metrik baku (Top-1 Accuracy, Top-3 Accuracy, dan Macro-F1) serta uji signifikansi statistik (uji McNemar pada $\alpha = 0,05$).
 3. **Terdapat risiko bias dan kebocoran data (*data leakage*) yang harus dikendalikan:**
-   - *Data leakage*: layout base atau kreator video yang sama tidak boleh muncul di database referensi sekaligus di data uji.
-   - *Bias sumber video*: video di platform publik cenderung didominasi serangan sukses oleh pemain terampil.
-   - *Faktor non-visual*: level *hero*, *equipment*, isi *Clan Castle*, dan keterampilan pemain tidak terlihat pada screenshot base.
+   - *Data leakage*: *layout* base atau kreator video yang sama tidak boleh muncul di database referensi sekaligus di data uji, serta elemen HUD (bar pasukan bawah dan identitas pemain) harus dipotong/ditutup agar model tidak membaca label dari ikon pasukan.
+   - **Bias sumber video**: video di platform publik cenderung didominasi serangan sukses oleh pemain terampil.
+   - **Faktor non-visual**: level *hero*, *equipment*, isi *Clan Castle*, dan keterampilan pemain tidak terlihat pada screenshot base.
 4. **Penetapan konteks berbasis bukti empiris.** Pemilihan level TH didasarkan pada analisis data hasil serangan dari Supercell Developer API, bukan sekadar asumsi peneliti.
 5. **Menuntut keterulangan (*reproducibility*).** Protokol pelabelan, skema pembagian data, kode eksperimen, serta *random seed* harus terdokumentasi agar penelitian dapat dinilai dan diulang oleh pihak lain.
